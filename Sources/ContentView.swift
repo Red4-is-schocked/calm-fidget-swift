@@ -1,12 +1,12 @@
 import SwiftUI
 
 enum Toy: Int, CaseIterable, Identifiable {
-    case spin, zipper, ball, shatter, buddy, bubbles, breathe
+    case spin, zipper, ball, shatter, buddy, bubbles, breathe, maze, spinner, gravity, cradle
 
     var id: Int { rawValue }
 
     var name: String {
-        ["Spin Dial", "Zipper", "Glow Ball", "Shatter", "Buddy", "Bubble Wrap", "Breathe"][rawValue]
+        ["Spin Dial", "Zipper", "Glow Ball", "Shatter", "Buddy", "Bubble Wrap", "Breathe", "Tilt Maze", "Fidget Spinner", "Gravity Ball", "Newton's Cradle"][rawValue]
     }
     var hint: String {
         ["Spin it with your finger and let it fly",
@@ -15,11 +15,15 @@ enum Toy: Int, CaseIterable, Identifiable {
          "Tap anywhere to crack the ice",
          "Hold your finger on Buddy to make him happy",
          "Pop every bubble, slide to pop many",
-         "Follow the circle, tap to pause"][rawValue]
+         "Follow the circle, tap to pause",
+         "Tilt your phone to roll the ball into the glowing centre",
+         "Flick the three arms and watch it spin",
+         "Tilt your phone, or hold the ball with your finger",
+         "Pull a ball sideways, let go, and listen"][rawValue]
     }
     var color: Color {
         [Color(hex: 0x8FD8FF), Color(hex: 0xFFB86B), Color(hex: 0xB58CFF), Color(hex: 0x7FF0D0),
-         Color(hex: 0xFF8FC8), Color(hex: 0x9DFF7A), Color(hex: 0x7AA8FF)][rawValue]
+         Color(hex: 0xFF8FC8), Color(hex: 0x9DFF7A), Color(hex: 0x7AA8FF), Color(hex: 0xFF7A6B), Color(hex: 0xC9B8FF), Color(hex: 0xE6E0F5), Color(hex: 0xFFD166)][rawValue]
     }
     func makeSim() -> ToySim {
         switch self {
@@ -30,6 +34,10 @@ enum Toy: Int, CaseIterable, Identifiable {
         case .buddy: return BuddySim(color: color)
         case .bubbles: return BubbleSim(color: color)
         case .breathe: return BreatheSim(color: color)
+        case .maze: return MazeSim(color: color)
+        case .spinner: return SpinnerSim(color: color)
+        case .gravity: return GravityBallSim(color: color)
+        case .cradle: return CradleSim(color: color)
         }
     }
 }

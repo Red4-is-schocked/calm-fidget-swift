@@ -245,62 +245,6 @@ final class ShatterSim: ToySim {
     }
 }
 
-// MARK: - 5. Buddy
-
-final class BuddySim: ToySim {
-    var eye: CGPoint = .zero
-    var blink = 0.0
-    var joy = 0.0
-    var purr = 0.0
-
-    override func began(_ p: CGPoint) {
-        blink = 1
-        sparks.burst(at: p, count: 10, speed: R * 0.025)
-        Haptics.shared.softTap()
-        Synth.shared.tone(500, 0.15, .triangle, 0.15, to: 900)
-    }
-    override func update(_ dt: Double) {
-        let target = down ? finger * 0.08 : CGPoint(x: CGFloat(sin(time)) * R * 0.025, y: 0)
-        eye = eye + (target - eye) * CGFloat(min(1, dt * 9))
-        if blink > 0 { blink -= dt * 5 } else if Double.random(in: 0...1) < dt * 0.25 { blink = 1 }
-        if down {
-            joy = min(1, joy + dt * 0.35)
-            purr += dt
-            if purr > 0.12 {
-                purr = 0
-                Haptics.shared.tick(0.2 + joy * 0.4)
-            }
-            if Double.random(in: 0...1) < dt * joy * 6 {
-                sparks.burst(at: CGPoint(x: CGFloat.random(in: -R * 0.4...R * 0.4), y: -R * 0.5), count: 3, speed: R * 0.01)
-            }
-        } else {
-            joy = max(0, joy - dt * 0.08)
-        }
-    }
-    override func draw(_ ctx: inout GraphicsContext) {
-        var g = ctx
-        g.addFilter(glow)
-        let h = CGFloat(max(0.1, abs(1 - blink * 2)))
-        for s in [-1.0, 1.0] {
-            let cx = CGFloat(s) * R * 0.3, cy = -R * 0.15
-            let ew = R * 0.15, eh = R * 0.22 * h
-            g.stroke(Path(ellipseIn: CGRect(x: cx - ew, y: cy - eh, width: ew * 2, height: eh * 2)), with: .color(color), lineWidth: 5)
-            g.fill(circlePath(CGPoint(x: cx + eye.x, y: cy + eye.y * h), R * 0.07 * h), with: .color(color))
-            var cheek = ctx
-            cheek.opacity = joy * 0.6
-            cheek.fill(Path(ellipseIn: CGRect(x: cx + CGFloat(s) * R * 0.05 - R * 0.08, y: R * 0.1, width: R * 0.16, height: R * 0.08)), with: .color(.pink))
-        }
-        let mw = R * (0.2 + 0.08 * CGFloat(joy)), my = R * 0.25, curve = R * (0.08 + 0.12 * CGFloat(joy))
-        var mouth = Path()
-        mouth.move(to: CGPoint(x: -mw, y: my))
-        mouth.addQuadCurve(to: CGPoint(x: mw, y: my), control: CGPoint(x: 0, y: my + curve))
-        g.stroke(mouth, with: .color(color), style: StrokeStyle(lineWidth: 5, lineCap: .round))
-        if !down && joy < 0.05 {
-            label(ctx, "hold to pet", size: R * 0.07, at: CGPoint(x: 0, y: R * 0.6), opacity: 0.45, color: color)
-        }
-    }
-}
-
 // MARK: - 6. Bubble wrap
 
 final class BubbleSim: ToySim {
