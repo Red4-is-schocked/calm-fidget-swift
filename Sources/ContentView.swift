@@ -61,7 +61,7 @@ struct ContentView: View {
                 .animation(.easeInOut(duration: 0.5), value: index)
 
             VStack(spacing: 24) {
-                Text("CALM FIDGET")
+                Text("ORBYT")
                     .font(.caption.weight(.bold))
                     .tracking(5)
                     .foregroundColor(.white.opacity(0.55))
